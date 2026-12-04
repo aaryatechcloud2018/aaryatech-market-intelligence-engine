@@ -52,3 +52,12 @@ data/input/text/*
 Thumbs.db
 .vscode/
 .idea/
+
+# --- Public data extraction engine: local data, never committed ---
+public_data/
+public_data_engine/config/settings.yaml
+*.db
+*.sqlite
+*.sqlite3
+logs/*.log
+*.log

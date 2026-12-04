@@ -415,3 +415,8 @@ Phase 5 (insight generation and market gap analysis): building on the
 Gold-layer KPIs/trends, generate evidence-classified insights and
 market gaps - without fabricating conclusions the data doesn't support.
 Also extend document ingestion to CSV/Excel/JSON/text file types.
+
+
+## Public Data Extraction Engine
+
+A separate module (`public_data_engine/`) collects Statistics Canada, Google Trends and Aritzia data. See [public_data_engine/README.md](public_data_engine/README.md) for Windows setup and use.

@@ -1,0 +1,66 @@
+# Aaryatech Public Data Engine - example settings.
+# Copy this file to settings.yaml (same folder) and edit the copy.
+# No credentials belong in this file. None are needed.
+
+period:
+  start: "2023-01"      # first month to collect (YYYY-MM)
+  end: null             # last month to collect; null = latest available
+                        # (Statistics Canada's survey data starts 2023-01)
+
+http:
+  retries: 4            # attempts per request before giving up
+  backoff_seconds: 2    # first wait; doubles each retry
+  timeout_seconds: 60
+  # Put your own contact address here so sources can identify the requester.
+  user_agent: "AaryatechPublicDataEngine/1.0 (contact: you@example.com)"
+
+sources:
+
+  # ---- Statistics Canada: Retail Commodity Survey (official data API) ----
+  statcan:
+    enabled: true
+    product_id: 20100080          # table 20-10-0080-01, monthly, national
+    language: en
+    download_full_table: false    # true = also keep the official full-table zip as an audit copy
+    series:
+      - key: womens_clothing
+        label: "Women's clothing at retail"
+        geography: Canada
+        commodity_code: "561212"  # NAPCS 2022 code, verified 2026-12-04
+      # Other verified codes you can switch on by removing the '#':
+      # - {key: womens_athletic_footwear,     label: "Women's athletic footwear, at retail",     geography: Canada, commodity_code: "5612412"}
+      # - {key: womens_nonathletic_footwear,  label: "Women's non-athletic footwear and accessories, at retail", geography: Canada, commodity_code: "5612422"}
+      # - {key: footwear_total,               label: "Footwear at retail",                      geography: Canada, commodity_code: "56124"}
+
+  # ---- Google Trends: you export CSV files by hand (the permitted route) ----
+  google_trends:
+    enabled: true
+    # Folder is under public_data/ by default; files placed here are read on each run.
+    anchor_term: null             # optional term added to every batch to allow cross-batch scaling
+    batch_size: 5                 # Google Trends compares at most 5 terms per chart
+    min_median_index: 10          # terms with a lower median index are flagged (not removed)
+    terms:
+      - winter coat
+      - sweater
+      - jeans
+      - blazer
+      - dress
+      - sandals
+      - boots
+      - swimsuit
+    geographies:
+      - {code: CA,    label: Canada,  enabled: true}
+      - {code: CA-ON, label: Ontario, enabled: true}
+      # Toronto was not available as a selectable geography on 2026-12-04
+      # (only a ranking of cities inside Ontario). Left disabled.
+      - {code: CA-ON-TORONTO, label: Toronto, enabled: false}
+
+  # ---- Aritzia quarterly results (company press releases) ----
+  aritzia:
+    enabled: true
+    # To collect a new quarter, add its release URL below. If the website blocks the
+    # download, save the page as HTML into public_data/inbox/aritzia/ and set 'local_file'.
+    releases:
+      - fiscal_label: "Q2 2027"
+        url: "https://www.newswire.ca/news-releases/aritzia-reports-second-quarter-fiscal-2027-financial-results-822612634.html"
+        local_file: null
